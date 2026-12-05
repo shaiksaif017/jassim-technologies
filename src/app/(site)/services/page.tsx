@@ -6,25 +6,29 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/Reveal";
 import VisitCta from "@/components/home/VisitCta";
 import { CheckIcon } from "@/components/ui/Icons";
-import { images, services } from "@/content/site";
+import { getSite } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
+import { getI18n, getLang } from "@/i18n/server";
 
-export const metadata = pageMeta({
-  title: "Services",
-  description: "Website design and development, e-commerce solutions, customer portals, and website support and maintenance by Jassim Al Hajri Technologies.",
-  path: "/services",
-});
+export async function generateMetadata() {
+  const lang = await getLang();
+  return pageMeta(lang === "ar"
+    ? { lang, path: "/services", title: "الخدمات", description: "تصميم وتطوير المواقع، وحلول التجارة الإلكترونية، وبوابات العملاء، ودعم وصيانة المواقع من جاسم الهاجري للتقنيات." }
+    : { lang, path: "/services", title: "Services", description: "Website design and development, e-commerce solutions, customer portals, and website support and maintenance by Jassim Al Hajri Technologies." });
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { lang, tr } = await getI18n();
+  const { images, services, primaryCta } = getSite(lang);
   return (
     <>
-      <PageHero eyebrow="Our services" title="What we build" lead="Four core services, designed, built and supported by one team." image={images.hero}>
-        <Link href="/contact" className="btn btn-gold">Start a Project <span aria-hidden className="btn-arrow">→</span></Link>
+      <PageHero eyebrow={tr("Our services", "خدماتنا")} title={tr("What we build", "ما نبنيه")} lead={tr("Four core services, designed, built and supported by one team.", "أربع خدمات أساسية، يصممها ويبنيها ويدعمها فريق واحد.")} image={images.hero}>
+        <Link href={primaryCta.href} className="btn btn-gold">{primaryCta.label} <span aria-hidden className="btn-arrow">→</span></Link>
       </PageHero>
 
       <section className="an-section bg-pearl">
         <div className="an-container">
-          <SectionHeading align="center" eyebrow="At a glance" title="Select a service" />
+          <SectionHeading align="center" eyebrow={tr("At a glance", "نظرة سريعة")} title={tr("Select a service", "اختر خدمة")} />
           <div className="mt-14"><ServicesGrid /></div>
         </div>
       </section>
@@ -38,7 +42,7 @@ export default function ServicesPage() {
                   <div aria-hidden className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgba(212,243,228,0.7),transparent)]" />
                   <div className="an-float relative h-[88%] w-[88%]">
                   <div className="relative h-full w-full">
-                    <Image src={s.image} alt={`${s.name} example`} fill sizes="(min-width: 1024px) 40vw, 90vw" className="rounded-3xl object-cover drop-shadow-[0_28px_28px_rgba(7,26,20,0.28)]" />
+                    <Image src={s.image} alt={s.name} fill sizes="(min-width: 1024px) 40vw, 90vw" className="rounded-3xl object-cover drop-shadow-[0_28px_28px_rgba(7,26,20,0.28)]" />
                   </div>
                   </div>
                 </div>
@@ -50,13 +54,13 @@ export default function ServicesPage() {
                 <p className="t-lead mt-5">{s.summary}</p>
                 <div className="mt-8 grid gap-8 sm:grid-cols-2">
                   <div>
-                    <h3 className="t-label">Includes</h3>
+                    <h3 className="t-label">{tr("Includes", "يشمل")}</h3>
                     <ul className="mt-3 space-y-2.5">
                       {s.includes.map((x) => <li key={x} className="flex gap-2.5 text-ink"><CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />{x}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h3 className="t-label">How it works</h3>
+                    <h3 className="t-label">{tr("How it works", "كيف نعمل")}</h3>
                     <ol className="mt-3 space-y-2.5">
                       {s.steps.map((x, n) => (
                         <li key={x} className="flex gap-3 text-ink">
@@ -66,7 +70,7 @@ export default function ServicesPage() {
                     </ol>
                   </div>
                 </div>
-                <Link href={`/contact?service=${s.slug}`} className="btn btn-navy mt-9">Discuss your project <span aria-hidden className="btn-arrow">→</span></Link>
+                <Link href={`/contact?service=${s.slug}`} className="btn btn-navy mt-9">{tr("Discuss your project", "ناقش مشروعك")} <span aria-hidden className="btn-arrow">→</span></Link>
               </Reveal>
             </article>
           ))}

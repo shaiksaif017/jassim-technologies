@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, primaryCta } from "@/content/site";
+import { getSite } from "@/content/site";
+import { useI18n } from "@/i18n/LangProvider";
+import LangToggle from "./LangToggle";
 
 /** Brand lockup: the official monogram plus the wordmark set in the logo's typefaces. */
-function Lockup({ light }: { light: boolean }) {
+function Lockup({ light, ar }: { light: boolean; ar: boolean }) {
   return (
     <span className="flex items-center gap-3">
       <Image
@@ -19,17 +21,28 @@ function Lockup({ light }: { light: boolean }) {
         priority
         className="h-11 w-auto lg:h-12"
       />
-      <span className="leading-none">
-        <span className="block font-[family-name:var(--an-font-display)] text-[1.2rem] font-bold tracking-[0.04em] lg:text-[1.35rem]">
-          <span className={light ? "text-ivory" : "text-navy-900"}>JASSIM</span> <span className="text-metal">AL HAJRI</span>
+      {ar ? (
+        <span className="leading-none">
+          <span className="block font-[family-name:var(--an-font-display)] text-[1.45rem] font-bold lg:text-[1.6rem]">
+            <span className={light ? "text-ivory" : "text-navy-900"}>جاسم</span> <span className="text-metal">الهاجري</span>
+          </span>
+          <span className={`block text-[0.8rem] font-semibold ${light ? "text-ivory/80" : "text-navy-800"}`}>للتقنيات</span>
         </span>
-        <span className={`mt-1 block text-[0.56rem] font-semibold tracking-[0.42em] ${light ? "text-ivory/80" : "text-navy-800"}`}>TECHNOLOGIES</span>
-      </span>
+      ) : (
+        <span className="leading-none">
+          <span className="block font-[family-name:var(--an-font-display)] text-[1.2rem] font-bold tracking-[0.04em] lg:text-[1.35rem]">
+            <span className={light ? "text-ivory" : "text-navy-900"}>JASSIM</span> <span className="text-metal">AL HAJRI</span>
+          </span>
+          <span className={`mt-1 block text-[0.56rem] font-semibold tracking-[0.42em] ${light ? "text-ivory/80" : "text-navy-800"}`}>TECHNOLOGIES</span>
+        </span>
+      )}
     </span>
   );
 }
 
 export default function Navbar() {
+  const { lang, tr } = useI18n();
+  const { nav, primaryCta } = getSite(lang);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -76,11 +89,11 @@ export default function Navbar() {
         }`}
       >
         <div className="an-container flex h-[78px] items-center justify-between gap-6 lg:h-[88px]">
-          <Link href="/" aria-label="Jassim Al Hajri Technologies — home" className="relative z-10 shrink-0">
-            <Lockup light={light} />
+          <Link href="/" aria-label={tr("Jassim Al Hajri Technologies — home", "جاسم الهاجري للتقنيات — الرئيسية")} className="relative z-10 shrink-0">
+            <Lockup light={light} ar={lang === "ar"} />
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:block">
+          <nav aria-label={tr("Primary", "القائمة الرئيسية")} className="hidden lg:block">
             <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -92,7 +105,7 @@ export default function Navbar() {
                     }`}
                   >
                     {item.label}
-                    <span className={`absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-gold transition-transform duration-500 group-hover:scale-x-100 ${isActive(item.href) ? "scale-x-100" : "scale-x-0"}`} />
+                    <span className={`absolute -bottom-0.5 start-0 h-[1.5px] w-full origin-left rtl:origin-right bg-gold transition-transform duration-500 group-hover:scale-x-100 ${isActive(item.href) ? "scale-x-100" : "scale-x-0"}`} />
                   </Link>
                 </li>
               ))}
@@ -100,6 +113,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <LangToggle light={light} className="hidden sm:inline-flex" />
             <Link href={primaryCta.href} className="btn btn-gold btn-sm hidden md:inline-flex">
               {primaryCta.label}
             </Link>
@@ -107,7 +121,7 @@ export default function Navbar() {
               ref={toggleRef}
               type="button"
               className="relative z-10 flex h-11 w-11 items-center justify-center lg:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? tr("Close menu", "إغلاق القائمة") : tr("Open menu", "فتح القائمة")}
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
@@ -127,12 +141,12 @@ export default function Navbar() {
         id="mobile-menu"
         role="dialog"
         aria-modal={open}
-        aria-label="Site menu"
+        aria-label={tr("Site menu", "قائمة الموقع")}
         className={`bg-navy-grad on-dark fixed inset-0 top-[78px] z-40 text-ivory lg:hidden ${
           open ? "visible opacity-100 [transition:opacity_0.45s]" : "invisible opacity-0 [transition:opacity_0.45s,visibility_0s_0.45s]"
         }`}
       >
-        <nav aria-label="Mobile" className="an-container flex h-full flex-col justify-between overflow-y-auto pb-10 pt-6">
+        <nav aria-label={tr("Mobile", "قائمة الهاتف")} className="an-container flex h-full flex-col justify-between overflow-y-auto pb-10 pt-6">
           <ul>
             {nav.map((item, i) => (
               <li key={item.href} className="hairline-b">
@@ -148,9 +162,12 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Link href={primaryCta.href} onClick={() => setOpen(false)} className="btn btn-gold mt-10 w-full">
-            {primaryCta.label}
-          </Link>
+          <div className="mt-10 flex flex-col gap-3">
+            <Link href={primaryCta.href} onClick={() => setOpen(false)} className="btn btn-gold w-full">
+              {primaryCta.label}
+            </Link>
+            <LangToggle light className="w-full !h-12" />
+          </div>
         </nav>
       </div>
     </>

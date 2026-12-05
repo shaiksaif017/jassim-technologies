@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useI18n } from "@/i18n/LangProvider";
 
 /** Base timeline end (seconds at speed 1). The visual sequence is defined in src/app/intro.css. */
 const SEQUENCE_END = 4.0;
@@ -13,6 +14,7 @@ const LOGO = "/brand/jt-mark.svg"; // placeholder monogram, replace with the rea
  * This component adds particles, real loading progress, skip, and the exit.
  */
 export default function Preloader() {
+  const { lang, tr } = useI18n();
   const [done, setDone] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -174,7 +176,7 @@ export default function Preloader() {
   if (done) return null;
 
   return (
-    <div ref={rootRef} className="an-intro" role="status" aria-live="polite" aria-label="Loading Jassim Al Hajri Technologies">
+    <div ref={rootRef} className="an-intro" role="status" aria-live="polite" aria-label={tr("Loading Jassim Al Hajri Technologies", "جارٍ تحميل جاسم الهاجري للتقنيات")}>
       <div aria-hidden className="an-intro__panel an-intro__panel--top" />
       <div aria-hidden className="an-intro__panel an-intro__panel--bottom" />
 
@@ -194,26 +196,26 @@ export default function Preloader() {
             <circle cx="51" cy="51" r="50" transform="rotate(-90 51 51)" />
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt="Jassim Al Hajri Technologies monogram" className="an-intro__logo" width={200} height={200} />
+          <img src={LOGO} alt={tr("Jassim Al Hajri Technologies monogram", "شعار جاسم الهاجري للتقنيات")} className="an-intro__logo" width={200} height={200} />
           <div aria-hidden className="an-intro__sheen" />
         </div>
 
         <div className="an-intro__type">
-          <p className="an-intro__word"><span className="al">JASSIM</span> <span className="noor">AL HAJRI</span></p>
+          <p className="an-intro__word">{lang === "ar" ? <><span className="al">جاسم</span> <span className="noor">الهاجري</span></> : <><span className="al">JASSIM</span> <span className="noor">AL HAJRI</span></>}</p>
           <p className="an-intro__sub">
             <span aria-hidden className="an-intro__rule" />
-            TECHNOLOGIES
+            {tr("TECHNOLOGIES", "للتقنيات")}
             <span aria-hidden className="an-intro__rule an-intro__rule--r" />
           </p>
-          <p className="an-intro__doctor"><strong>Web Design</strong> · Development · Support</p>
+          <p className="an-intro__doctor"><strong>{tr("Web Design", "تصميم المواقع")}</strong> · {tr("Development", "التطوير")} · {tr("Support", "الدعم")}</p>
         </div>
       </div>
 
       <div aria-hidden className="an-intro__progress"><span ref={barRef} /></div>
       <div className="an-intro__skip">
-        <button type="button" className="an-intro__btn" onClick={exit}>Skip intro</button>
+        <button type="button" className="an-intro__btn" onClick={exit}>{tr("Skip intro", "تخطي المقدمة")}</button>
       </div>
-      <span className="sr-only-live">Loading the website…</span>
+      <span className="sr-only-live">{tr("Loading the website…", "جارٍ تحميل الموقع…")}</span>
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { departmentBySlug, departments } from "./departments";
+import { perLang, t2, type Lang, type T2 } from "@/i18n/config";
+import { getCatalog } from "./departments";
 
 /**
  * PACKAGES FOR EACH SERVICE (shown in the service carousel, service panel and project form).
@@ -6,14 +7,14 @@ import { departmentBySlug, departments } from "./departments";
  *
  * TODO: confirm package names and scope with the business. No prices are shown anywhere.
  *  - `qualifications` = the one-line scope shown under the package name.
- *  - `bookable: false` hides the package from the "preferred package" choice.
+ *  - `bookable: false` hides the package from the "package" choice.
  */
 export type Doctor = {
   id: string;
   name: string;
   qualifications: string;
   specialisation: string;
-  departments: string[]; // service slugs, see departments.ts
+  departments: string[]; // service slugs
   position?: string; // badge, e.g. "Most popular"
   bio?: string[];
   highlights?: string[];
@@ -22,53 +23,42 @@ export type Doctor = {
   bookable: boolean;
 };
 
-function pkg(service: string, name: string, scope: string, extra: Partial<Doctor> = {}): Doctor {
-  const dept = departmentBySlug(service);
-  if (!dept) throw new Error(`Unknown service: ${service}`);
-  return {
-    id: `${service}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, ""),
-    name,
-    qualifications: scope,
-    specialisation: dept.name,
-    departments: [service],
-    bookable: true,
-    ...extra,
-  };
-}
+const POPULAR = t2("Most popular", "الأكثر طلباً");
 
-export const doctors: Doctor[] = [
-  // 1. Website Design & Development
-  pkg("website-design-development", "Essential", "A focused business website"),
-  pkg("website-design-development", "Business", "Multi-page site with content editing", { position: "Most popular" }),
-  pkg("website-design-development", "Custom", "Bespoke design and features"),
-  // 2. E-Commerce
-  pkg("e-commerce", "Starter Store", "Catalogue, cart and checkout"),
-  pkg("e-commerce", "Growth Store", "Payments, stock and order tools", { position: "Most popular" }),
-  // 3. Customer Portals
-  pkg("customer-portals", "Portal", "Sign-in, profiles and documents"),
-  pkg("customer-portals", "Portal Plus", "Orders, invoices and messaging"),
-  // 4. Support & Maintenance
-  pkg("support-maintenance", "Care", "Updates, backups and monitoring"),
-  pkg("support-maintenance", "Care Plus", "Care plus monthly content changes", { position: "Most popular" }),
+const list: { service: string; name: T2; scope: T2; popular?: boolean }[] = [
+  { service: "website-design-development", name: t2("Essential", "الأساسية"), scope: t2("A focused business website", "موقع أعمال مركّز") },
+  { service: "website-design-development", name: t2("Business", "الأعمال"), scope: t2("Multi-page site with content editing", "موقع متعدد الصفحات مع إدارة المحتوى"), popular: true },
+  { service: "website-design-development", name: t2("Custom", "المخصصة"), scope: t2("Bespoke design and features", "تصميم وميزات حسب الطلب") },
+  { service: "e-commerce", name: t2("Starter Store", "متجر البداية"), scope: t2("Catalogue, cart and checkout", "كتالوج وسلة وإتمام الشراء") },
+  { service: "e-commerce", name: t2("Growth Store", "متجر النمو"), scope: t2("Payments, stock and order tools", "المدفوعات والمخزون وأدوات الطلبات"), popular: true },
+  { service: "customer-portals", name: t2("Portal", "البوابة"), scope: t2("Sign-in, profiles and documents", "تسجيل الدخول والملفات الشخصية والمستندات") },
+  { service: "customer-portals", name: t2("Portal Plus", "البوابة بلس"), scope: t2("Orders, invoices and messaging", "الطلبات والفواتير والمراسلات") },
+  { service: "support-maintenance", name: t2("Care", "الرعاية"), scope: t2("Updates, backups and monitoring", "التحديثات والنسخ الاحتياطي والمراقبة") },
+  { service: "support-maintenance", name: t2("Care Plus", "الرعاية بلس"), scope: t2("Care plus monthly content changes", "الرعاية مع تعديلات شهرية على المحتوى"), popular: true },
 ];
 
-export const NO_PREFERENCE = "Not sure yet (we'll recommend one)";
+export const getPackages = perLang((lang: Lang) => {
+  const { departmentBySlug } = getCatalog(lang);
+  const doctors: Doctor[] = list.map((p) => ({
+    // The id is the same in both languages, so a chosen package survives a language switch.
+    id: `${p.service}-${p.name.en}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, ""),
+    name: p.name[lang],
+    qualifications: p.scope[lang],
+    specialisation: departmentBySlug(p.service)?.name ?? "",
+    departments: [p.service],
+    position: p.popular ? POPULAR[lang] : undefined,
+    bookable: true,
+  }));
+  const doctorsFor = (slug: string, opts: { bookableOnly?: boolean } = {}) =>
+    doctors.filter((d) => d.departments.includes(slug) && (!opts.bookableOnly || d.bookable));
+  const doctorById = (id: string | null | undefined) => doctors.find((d) => d.id === id);
+  const NO_PREFERENCE = lang === "ar" ? "لست متأكداً بعد (سنقترح الأنسب)" : "Not sure yet (we'll recommend one)";
+  return { doctors, doctorsFor, doctorById, NO_PREFERENCE };
+});
 
-export function doctorsFor(slug: string, opts: { bookableOnly?: boolean } = {}) {
-  return doctors.filter((d) => d.departments.includes(slug) && (!opts.bookableOnly || d.bookable));
-}
-export const doctorById = (id: string | null | undefined) => doctors.find((d) => d.id === id);
-
+/** One or two letters for the round package badge. */
 export function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase())
-    .join("");
-}
-
-if (process.env.NODE_ENV !== "production") {
-  for (const d of doctors) for (const s of d.departments) if (!departmentBySlug(s)) console.warn(`Package ${d.name}: unknown service ${s}`);
-  for (const dep of departments) if (!doctorsFor(dep.slug).length) console.warn(`Service ${dep.name} has no package listed`);
+  const words = name.split(/\s+/).filter(Boolean);
+  if (/[\u0600-\u06FF]/.test(name)) return (words[0] ?? "").replace(/^ال/, "").charAt(0);
+  return words.slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
 }

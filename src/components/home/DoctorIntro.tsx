@@ -1,13 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../Reveal";
-import { about } from "@/content/site";
+import { getSite } from "@/content/site";
+import { getI18n } from "@/i18n/server";
 
 /** "Who we are" section (home page and /about). */
-export default function DoctorIntro({ full = false }: { full?: boolean }) {
+export default async function DoctorIntro({ full = false }: { full?: boolean }) {
+  const { lang, tr } = await getI18n();
+  const { about } = getSite(lang);
   return (
     <section id="about" className="an-section relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute -right-48 top-24 h-[560px] w-[560px] rounded-full border border-gold/20" />
+      <div aria-hidden className="pointer-events-none absolute -end-48 top-24 h-[560px] w-[560px] rounded-full border border-gold/20" />
       <div className="an-container grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="lg:col-span-6">
           <figure className="relative">
@@ -15,9 +18,9 @@ export default function DoctorIntro({ full = false }: { full?: boolean }) {
             <div className="metal-edge relative overflow-hidden rounded-[28px] shadow-[0_40px_80px_-40px_rgba(7,26,20,0.6)]">
               <Image src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
             </div>
-            <div className="glass-card metal-edge absolute -bottom-8 right-4 rounded-2xl px-6 py-5 sm:right-8">
-              <p className="font-[family-name:var(--an-font-display)] text-4xl font-bold leading-none"><span className="text-metal">4</span></p>
-              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-navy-800">Core services, one team</p>
+            <div className="glass-card metal-edge absolute -bottom-8 end-4 rounded-2xl px-6 py-5 sm:end-8">
+              <p className="font-[family-name:var(--an-font-display)] text-4xl font-bold leading-none"><span className="text-metal">{tr("4", "٤")}</span></p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-navy-800">{tr("Core services, one team", "خدمات أساسية، فريق واحد")}</p>
             </div>
           </figure>
         </Reveal>
@@ -35,13 +38,13 @@ export default function DoctorIntro({ full = false }: { full?: boolean }) {
             </div>
           </Reveal>
           <Reveal delay={200}>
-            <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="What we do">
+            <ul className="mt-8 flex flex-wrap gap-2.5" aria-label={tr("What we do", "ما نقدمه")}>
               {about.capabilities.map((r) => (
                 <li key={r} className="rounded-full border border-gold/40 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-navy-900">{r}</li>
               ))}
             </ul>
             {!full && (
-              <Link href="/about" className="btn btn-navy mt-10">About us <span aria-hidden className="btn-arrow">→</span></Link>
+              <Link href="/about" className="btn btn-navy mt-10">{tr("About us", "تعرّف علينا")} <span aria-hidden className="btn-arrow">→</span></Link>
             )}
           </Reveal>
         </div>

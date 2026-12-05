@@ -215,6 +215,7 @@ const MomentumTrack = forwardRef<MomentumTrackHandle, { children: React.ReactNod
         role="region"
         aria-roledescription="carousel"
         aria-label={label}
+        dir="ltr"
         className="momentum-viewport relative overflow-hidden"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

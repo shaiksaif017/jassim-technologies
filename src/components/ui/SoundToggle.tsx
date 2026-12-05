@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { sfx } from "@/lib/sfx";
+import { useI18n } from "@/i18n/LangProvider";
 
 /** Speaker button to turn the interface sound effects on or off (remembered on this device). */
 export default function SoundToggle({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+  const { tr } = useI18n();
   const [on, setOn] = useState(true);
   useEffect(() => {
     setOn(sfx.isEnabled());
@@ -18,8 +20,8 @@ export default function SoundToggle({ className = "", tone = "dark" }: { classNa
       type="button"
       onClick={() => { sfx.setEnabled(!on); if (!on) sfx.select(); }}
       aria-pressed={on}
-      aria-label={on ? "Sound effects on. Turn off" : "Sound effects off. Turn on"}
-      title={on ? "Sound on" : "Sound off"}
+      aria-label={on ? tr("Sound effects on. Turn off", "المؤثرات الصوتية مفعّلة. إيقاف") : tr("Sound effects off. Turn on", "المؤثرات الصوتية متوقفة. تشغيل")}
+      title={on ? tr("Sound on", "الصوت مفعّل") : tr("Sound off", "الصوت متوقف")}
       className={`flex h-10 w-10 items-center justify-center rounded-full ring-1 transition-colors ${colours} ${className}`}
     >
       <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

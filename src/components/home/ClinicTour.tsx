@@ -2,22 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../Reveal";
 import SectionHeading from "../ui/SectionHeading";
-import { images } from "@/content/site";
-
-const work = [
-  { ...images.design, caption: "Business websites" },
-  { ...images.store, caption: "Online stores" },
-  { ...images.portal, caption: "Customer portals" },
-];
+import { getSite } from "@/content/site";
+import { getI18n } from "@/i18n/server";
 
 /** "Our work" showcase (home page and /work). */
-export default function ClinicTour({ showLink = true }: { showLink?: boolean }) {
+export default async function ClinicTour({ showLink = true }: { showLink?: boolean }) {
+  const { lang, tr } = await getI18n();
+  const { images } = getSite(lang);
+  const work = [
+    { ...images.design, caption: tr("Business websites", "مواقع الشركات") },
+    { ...images.store, caption: tr("Online stores", "المتاجر الإلكترونية") },
+    { ...images.portal, caption: tr("Customer portals", "بوابات العملاء") },
+  ];
   return (
     <section className="an-section bg-pearl">
       <div className="an-container">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Our work" title={<>Built for every <span className="text-metal">screen</span></>} lead="Websites, stores and portals that look sharp and work smoothly on desktop, tablet and phone." />
-          {showLink && <Reveal><Link href="/work" className="btn btn-outline shrink-0">See our work <span aria-hidden className="btn-arrow">→</span></Link></Reveal>}
+          <SectionHeading
+            eyebrow={tr("Our work", "أعمالنا")}
+            title={<>{tr("Built for every ", "مصممة لكل ")}<span className="text-metal">{tr("screen", "الشاشات")}</span></>}
+            lead={tr("Websites, stores and portals that look sharp and work smoothly on desktop, tablet and phone.", "مواقع ومتاجر وبوابات تبدو أنيقة وتعمل بسلاسة على الكمبيوتر والجهاز اللوحي والهاتف.")}
+          />
+          {showLink && <Reveal><Link href="/work" className="btn btn-outline shrink-0">{tr("See our work", "شاهد أعمالنا")} <span aria-hidden className="btn-arrow">→</span></Link></Reveal>}
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-12">
           {work.map((p, i) => (

@@ -542,3 +542,35 @@ dialog.dept-dialog::backdrop { background: rgba(4,16,12, 0.55); -webkit-backdrop
   .dept-sheet, .dept-view, .dept-hero__img, dialog.dept-dialog::backdrop { animation: none; }
   .dept-card { transition: none; }
 }
+
+/* =========================================================
+   ARABIC (html[lang="ar"], dir="rtl")
+   ========================================================= */
+html[lang="ar"] {
+  --an-font-display: var(--font-ar-display), "Amiri", "Noto Naskh Arabic", serif;
+  --an-font-body: var(--font-ar-body), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+/* Letter-spacing and upper-casing break Arabic letter joining; switch them off everywhere. */
+html[lang="ar"] body *,
+html[lang="ar"] body *::before,
+html[lang="ar"] body *::after { letter-spacing: normal !important; text-transform: none !important; }
+html[lang="ar"] .t-display { line-height: 1.35; font-weight: 700; }
+html[lang="ar"] .t-h2 { line-height: 1.4; font-weight: 700; }
+html[lang="ar"] .t-h3 { line-height: 1.5; font-weight: 700; }
+html[lang="ar"] .t-eyebrow,
+html[lang="ar"] .t-label { font-size: 0.85rem; }
+html[lang="ar"] .t-lead,
+html[lang="ar"] .t-body { line-height: 1.95; }
+/* Reveal masks need room for Arabic ascenders and descenders. */
+html[lang="ar"] .reveal-line { padding-block: 0.12em; }
+
+/* Arrows point the way the page reads. */
+.btn-arrow:dir(rtl) { display: inline-block; scale: -1 1; }
+.btn:hover .btn-arrow:dir(rtl) { transform: translateX(-4px); }
+.an-arrow:dir(rtl) { scale: -1 1; }
+
+/* The looping carousels keep their physics in left-to-right space; their cards read right-to-left. */
+[dir="rtl"] .momentum-viewport [data-card] { direction: rtl; }
+
+/* Phone numbers and e-mail addresses stay left-to-right inside Arabic text. */
+.ltr-text { direction: ltr; unicode-bidi: isolate; }

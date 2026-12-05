@@ -1,27 +1,26 @@
-import { clinic, services } from "@/content/site";
+import { contact, getSite } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
 
-/** schema.org data, so search engines can show the business name, contact details and services. */
+/** schema.org data, so search engines can show the business, its founder, contact details and services. */
 export default function StructuredData() {
+  const en = getSite("en"), ar = getSite("ar");
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: clinic.name,
+    name: en.clinic.name,
+    alternateName: ar.clinic.name,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/jt-mark.svg`,
     image: `${SITE_URL}/images/hero.webp`,
-    telephone: clinic.phoneE164,
-    email: clinic.email,
-    address: {
-      "@type": "PostalAddress",
-      ...(clinic.address.line1 ? { streetAddress: [clinic.address.line1, clinic.address.line2].filter(Boolean).join(", ") } : {}),
-      addressLocality: clinic.address.city,
-      addressCountry: clinic.address.country,
-    },
+    telephone: contact.phoneE164,
+    email: contact.email,
+    availableLanguage: ["en", "ar"],
+    address: { "@type": "PostalAddress", addressLocality: "Doha", addressCountry: contact.country },
+    founder: { "@type": "Person", name: en.founder.name, alternateName: ar.founder.name, image: `${SITE_URL}${en.founder.photo.src}` },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Web services",
-      itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name } })),
+      itemListElement: en.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name } })),
     },
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\u003c") }} />;

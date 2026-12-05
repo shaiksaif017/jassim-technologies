@@ -17,7 +17,7 @@ export default function Faq({ items }: { items: readonly FaqItem[] }) {
         return (
           <li key={item.q} className="hairline-b">
             <h3>
-              <button id={btnId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : i)} className="group flex w-full items-center justify-between gap-6 py-6 text-left">
+              <button id={btnId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : i)} className="group flex w-full items-center justify-between gap-6 py-6 text-start">
                 <span className={`text-base font-semibold transition-colors md:text-lg ${isOpen ? "text-gold-deep" : "text-navy-900 group-hover:text-gold-deep"}`}>{item.q}</span>
                 <span aria-hidden className={`relative h-4 w-4 shrink-0 transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`}>
                   <span className="absolute left-0 top-1/2 h-[1.5px] w-4 -translate-y-1/2 bg-gold" />

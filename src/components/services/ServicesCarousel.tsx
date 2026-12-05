@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { services, type Service } from "@/content/site";
+import { getSite, type Service } from "@/content/site";
+import { useI18n } from "@/i18n/LangProvider";
 import { ArrowIcon } from "../ui/Icons";
 import SoundToggle from "../ui/SoundToggle";
 import { sfx } from "@/lib/sfx";
 
-const N = services.length;
+const N = getSite("en").services.length;
 const STEP = 360 / N;
 const AUTOPLAY_MS = 2200;
 const RESUME_AFTER_MS = 4000;
@@ -17,6 +18,8 @@ const RESUME_AFTER_MS = 4000;
  * cards over moving navy-and-gold "liquid". It advances one card at a time; swipe, tap or use the arrows.
  */
 export default function ServicesCarousel({ onOpen, className = "" }: { onOpen: (s: Service) => void; className?: string }) {
+  const { lang, tr } = useI18n();
+  const { services } = getSite(lang);
   const [index, setIndex] = useState(0); // unbounded, so the ring always turns the short way and never "rewinds"
   const [radius, setRadius] = useState(250);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -93,7 +96,7 @@ export default function ServicesCarousel({ onOpen, className = "" }: { onOpen: (
   const active = services[front];
 
   return (
-    <div className={className} role="region" aria-roledescription="carousel" aria-label="Our services">
+    <div className={className} role="region" aria-roledescription="carousel" aria-label={tr("Our services", "خدماتنا")} dir="ltr">
       <div
         ref={stageRef}
         className="lq-stage relative overflow-hidden rounded-[32px] bg-navy-950"
@@ -126,7 +129,7 @@ export default function ServicesCarousel({ onOpen, className = "" }: { onOpen: (
                   onClick={() => onCardClick(i)}
                   tabIndex={isFront ? 0 : -1}
                   aria-hidden={!isFront}
-                  aria-label={isFront ? `${s.name}: view details` : undefined}
+                  aria-label={isFront ? tr(`${s.name}: view details`, `${s.name}: عرض التفاصيل`) : undefined}
                   aria-haspopup={isFront ? "dialog" : undefined}
                 >
                   <span aria-hidden className="lq-card__border" />
@@ -144,16 +147,16 @@ export default function ServicesCarousel({ onOpen, className = "" }: { onOpen: (
 
         {/* Caption for the card in front */}
         <div className="relative z-10 px-6 pb-7 text-center">
-          <p key={front} className="lq-caption" aria-live="polite">
+          <p key={front} className="lq-caption" aria-live="polite" dir={lang === "ar" ? "rtl" : "ltr"}>
             <span className="block font-[family-name:var(--an-font-display)] text-[1.35rem] font-semibold leading-tight text-ivory">{active.name}</span>
             <span className="mt-1.5 block text-sm text-ivory/70">{active.short}</span>
           </p>
           <div className="mt-5 flex items-center justify-center gap-3">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous service" className="lq-arrow"><ArrowIcon className="h-4 w-4 rotate-180" /></button>
-            <button type="button" onClick={() => { sfx.select(); onOpen(active); }} className="btn btn-gold btn-sm">View details</button>
-            <button type="button" onClick={() => go(1)} aria-label="Next service" className="lq-arrow"><ArrowIcon className="h-4 w-4" /></button>
+            <button type="button" onClick={() => go(-1)} aria-label={tr("Previous service", "الخدمة السابقة")} className="lq-arrow"><ArrowIcon className="h-4 w-4 rotate-180" /></button>
+            <button type="button" onClick={() => { sfx.select(); onOpen(active); }} className="btn btn-gold btn-sm">{tr("View details", "عرض التفاصيل")}</button>
+            <button type="button" onClick={() => go(1)} aria-label={tr("Next service", "الخدمة التالية")} className="lq-arrow"><ArrowIcon className="h-4 w-4" /></button>
           </div>
-          <div className="mt-5 flex justify-center gap-1.5" role="group" aria-label="Choose a service">
+          <div className="mt-5 flex justify-center gap-1.5" role="group" aria-label={tr("Choose a service", "اختر خدمة")}>
             {services.map((s, i) => (
               <button
                 key={s.slug}
