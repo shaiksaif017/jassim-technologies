@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+/* =========================================================
+   JASSIM AL HAJRI TECHNOLOGIES · Design system
+   Deep green-black + emerald with brushed silver, on cool silver-white.
+   (Variable names still say navy/gold: navy = dark base, gold = emerald accent.)
+   ========================================================= */
+
+:root {
+  /* Navy (the "AL" and the monogram ring) */
+  --an-navy-950: #04100c;
+  --an-navy-900: #071a14;
+  --an-navy-800: #0b2a20;
+  --an-navy-700: #10402f;
+  /* Metallic gold (the "NOOR" ribbon) */
+  --an-gold-deep: #0e8a5f;
+  --an-gold: #1fbf84;
+  --an-gold-light: #5fe0ac;
+  --an-gold-highlight: #d4f3e4;
+  --an-metal: linear-gradient(100deg, #0a6b4a 0%, #17a874 16%, #1fbf84 32%, #d4f3e4 48%, #5fe0ac 56%, #1fbf84 72%, #0e8a5f 100%);
+  --an-metal-soft: linear-gradient(180deg, #d4f3e4 0%, #5fe0ac 25%, #1fbf84 60%, #0e8a5f 100%);
+  /* Light surfaces */
+  --an-ivory: #f6f8f7;
+  --an-pearl: #eaefed;
+  --an-white: #ffffff;
+  /* Text */
+  --an-ink: #0b1712;
+  --an-slate: #4f5d58;
+  --an-line: rgba(31,191,132, 0.28);
+  --an-line-soft: rgba(7,26,20, 0.1);
+
+  --an-gutter: clamp(1rem, 4vw, 3rem);
+  --an-section: clamp(5rem, 10vw, 9rem);
+  --an-max: 1280px;
+
+  --an-font-display: var(--font-display), Georgia, serif;
+  --an-font-body: var(--font-body), system-ui, sans-serif;
+  --an-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-navy-950: var(--an-navy-950);
+  --color-navy-900: var(--an-navy-900);
+  --color-navy-800: var(--an-navy-800);
+  --color-navy-700: var(--an-navy-700);
+  --color-gold: var(--an-gold);
+  --color-gold-light: var(--an-gold-light);
+  --color-gold-deep: var(--an-gold-deep);
+  --color-gold-highlight: var(--an-gold-highlight);
+  --color-ivory: var(--an-ivory);
+  --color-pearl: var(--an-pearl);
+  --color-ink: var(--an-ink);
+  --color-slate: var(--an-slate);
+  --font-display: var(--an-font-display);
+  --font-sans: var(--an-font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--an-ivory);
+}
+body {
+  background: var(--an-ivory);
+  color: var(--an-ink);
+  font-family: var(--an-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--an-gold-light); color: var(--an-navy-950); }
+
+@layer components {
+/* ---------- Layout ---------- */
+.an-container { width: 100%; max-width: var(--an-max); margin-inline: auto; padding-inline: var(--an-gutter); }
+.an-section { padding-block: var(--an-section); }
+
+/* ---------- Typography ---------- */
+.t-display {
+  font-family: var(--an-font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, min(6vw, 10vh), 5.6rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+.t-h2 {
+  font-family: var(--an-font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.t-h3 {
+  font-family: var(--an-font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.t-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--an-gold-deep);
+}
+.on-dark .t-eyebrow, .t-eyebrow.on-dark { color: var(--an-gold-light); }
+.t-lead { font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.7; color: var(--an-slate); }
+.t-body { font-size: 1rem; line-height: 1.75; color: var(--an-slate); }
+.on-dark .t-lead { color: rgba(246,248,247, 0.82); }
+.on-dark .t-body { color: rgba(246,248,247, 0.7); }
+.t-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--an-slate); }
+
+/* Eyebrow with gold rule, like the rules either side of "DENT O CARE" */
+.eyebrow-rule { display: inline-flex; align-items: center; gap: 0.85rem; }
+.eyebrow-rule::before { content: ""; width: 2.25rem; height: 1.5px; background: var(--an-metal-soft); }
+
+/* Metallic gold text (light sweep on load and hover) */
+.text-metal {
+  background-image: var(--an-metal);
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: an-metal-sweep 2.4s var(--an-ease) 0.3s both;
+}
+.text-metal:hover { animation: an-metal-sweep 1.6s var(--an-ease) both; }
+@keyframes an-metal-sweep { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.35s var(--an-ease), color 0.35s var(--an-ease), box-shadow 0.35s var(--an-ease), transform 0.35s var(--an-ease), background-position 0.9s var(--an-ease);
+}
+.btn:focus-visible { outline: 2px solid var(--an-gold); outline-offset: 4px; }
+.btn .btn-arrow { transition: transform 0.35s var(--an-ease); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+.btn-gold {
+  color: var(--an-navy-950);
+  background: var(--an-metal);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  box-shadow: inset 0 1px 0 rgba(232,255,244, 0.7), inset 0 -1px 0 rgba(8,80,56, 0.45), 0 12px 28px -14px rgba(14,138,95, 0.75);
+}
+.btn-gold:hover { background-position: 100% 50%; transform: translateY(-1px); }
+.btn-navy { color: var(--an-ivory); background: var(--an-navy-900); box-shadow: 0 12px 28px -16px rgba(4,16,12, 0.8); }
+.btn-navy:hover { background: var(--an-navy-800); transform: translateY(-1px); }
+.btn-outline { color: var(--an-navy-900); box-shadow: inset 0 0 0 1.5px rgba(7,26,20, 0.28); }
+.btn-outline:hover { box-shadow: inset 0 0 0 1.5px var(--an-gold); color: var(--an-gold-deep); }
+.on-dark .btn-outline, .btn-outline.on-dark { color: var(--an-ivory); box-shadow: inset 0 0 0 1.5px rgba(95,224,172, 0.55); }
+.on-dark .btn-outline:hover, .btn-outline.on-dark:hover { color: var(--an-gold-highlight); box-shadow: inset 0 0 0 1.5px var(--an-gold-light); background: rgba(95,224,172, 0.08); }
+.btn-wa { color: #fff; background: #1faa59; box-shadow: 0 12px 28px -16px rgba(16, 120, 60, 0.9); }
+.btn-wa:hover { background: #179a4f; transform: translateY(-1px); }
+.btn-sm { min-height: 2.75rem; padding: 0 1.25rem; font-size: 0.7rem; }
+@media (max-width: 400px) { .btn { white-space: normal; padding-block: 0.7rem; line-height: 1.35; } }
+
+/* ---------- Surfaces ---------- */
+.bg-navy-grad {
+  background:
+    radial-gradient(80% 60% at 85% 0%, rgba(31,191,132, 0.16), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(16,64,47, 0.55), transparent 70%),
+    var(--an-navy-950);
+}
+.hairline-t { border-top: 1px solid var(--an-line-soft); }
+.hairline-b { border-bottom: 1px solid var(--an-line-soft); }
+.on-dark .hairline-t { border-top-color: rgba(246,248,247, 0.1); }
+.on-dark .hairline-b { border-bottom-color: rgba(246,248,247, 0.1); }
+.gold-streak { height: 1px; background: linear-gradient(90deg, transparent, rgba(31,191,132, 0.25) 20%, rgba(212,243,228, 0.95) 50%, rgba(31,191,132, 0.25) 80%, transparent); }
+
+/* Gold edge lighting: a 1px gradient border via mask */
+.metal-edge { position: relative; }
+.metal-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(212,243,228, 0.95), rgba(31,191,132, 0.45) 35%, rgba(14,138,95, 0.15) 60%, rgba(95,224,172, 0.8));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Glass (3D service cards) ---------- */
+.glass-card {
+  position: relative;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(236,241,239, 0.82) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 30px 60px -34px rgba(7,26,20, 0.45),
+    0 10px 24px -18px rgba(7,26,20, 0.3);
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--an-ease), box-shadow 0.6s var(--an-ease);
+}
+.glass-card:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 40px 70px -34px rgba(7,26,20, 0.55), 0 14px 30px -18px rgba(14,138,95, 0.35); }
+.glass-hotspot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 70%) var(--my, 15%), rgba(212,243,228, 0.45), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s var(--an-ease);
+}
+.glass-card:hover .glass-hotspot { opacity: 1; }
+.glass-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% -60%;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.7) 50%, transparent 60%);
+  transform: translateX(-60%);
+  transition: transform 1.1s var(--an-ease);
+}
+.glass-card:hover .glass-shine::after { transform: translateX(60%); }
+
+/* Dark glass, for panels on navy */
+.glass-dark {
+  background: linear-gradient(155deg, rgba(16,64,47, 0.45), rgba(4,16,12, 0.6));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px rgba(95,224,172, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Motion ---------- */
+.reveal-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.reveal-line > span { display: block; transform: translateY(45%); animation: an-rise 0.9s var(--an-ease) forwards; }
+@keyframes an-rise { to { transform: translateY(0); } }
+.fade-up { opacity: 0; transform: translateY(18px); animation: an-fade-up 1s var(--an-ease) forwards; }
+@keyframes an-fade-up { to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: an-page-in 0.7s var(--an-ease) both; }
+@keyframes an-page-in { from { opacity: 0; } to { opacity: 1; } }
+.an-float { animation: an-float 7s ease-in-out infinite; }
+@keyframes an-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+.an-spin-slow { animation: an-spin 40s linear infinite; }
+@keyframes an-spin { to { transform: rotate(360deg); } }
+
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--an-ease), transform 1s var(--an-ease); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-line > span, .fade-up { animation: none; transform: none; opacity: 1; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .page-enter, .an-float, .an-spin-slow { animation: none; }
+  .text-metal, .text-metal:hover { animation: none; background-position: 50% 50%; }
+  .glass-card { transition: none; }
+}
+
+/* ---------- Forms ---------- */
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  color: var(--an-ink);
+  background: var(--an-white);
+  border: 1px solid rgba(7,26,20, 0.16);
+  border-radius: 14px;
+  transition: border-color 0.3s var(--an-ease), box-shadow 0.3s var(--an-ease);
+}
+.field:hover { border-color: rgba(7,26,20, 0.3); }
+.field:focus { outline: none; border-color: var(--an-gold); box-shadow: 0 0 0 4px rgba(31,191,132, 0.18); }
+.field[aria-invalid="true"] { border-color: #c2410c; box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12); }
+
+/* Native <dialog> used for service details */
+dialog.an-dialog { padding: 0; border: 0; background: transparent; max-width: min(960px, calc(100vw - 2rem)); width: 100%; max-height: calc(100dvh - 2rem); color: var(--an-ink); }
+dialog.an-dialog::backdrop { background: rgba(4,16,12, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog.an-dialog[open] { animation: an-dialog-in 0.5s var(--an-ease); }
+@keyframes an-dialog-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.sr-only-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+@keyframes an-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* =========================================================
+   Mobile services: liquid-glass 3D ring
+   ========================================================= */
+@property --lq-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.lq-stage { touch-action: pan-y; isolation: isolate; box-shadow: 0 40px 80px -40px rgba(4,16,12, 0.8), inset 0 0 0 1px rgba(95,224,172, 0.18); }
+
+/* Flowing liquid behind the glass */
+.lq-liquid { position: absolute; inset: -20%; z-index: -2; filter: blur(38px) saturate(130%); }
+.lq-blob { position: absolute; display: block; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: lq-morph 14s ease-in-out infinite alternate, lq-drift 18s ease-in-out infinite alternate; }
+.lq-blob--gold { width: 62%; height: 46%; left: 22%; top: 18%; background: radial-gradient(circle at 30% 30%, rgba(212,243,228, 0.95), rgba(31,191,132, 0.75) 45%, rgba(14,138,95, 0.2) 75%); }
+.lq-blob--navy { width: 70%; height: 55%; left: -5%; top: 40%; background: radial-gradient(circle at 60% 40%, #1f8a66, #10402f 50%, transparent 75%); animation-duration: 17s, 22s; animation-delay: -4s, -7s; }
+.lq-blob--light { width: 45%; height: 40%; right: -2%; top: 45%; background: radial-gradient(circle, rgba(95,224,172, 0.7), rgba(31,191,132, 0.15) 65%, transparent); animation-duration: 12s, 16s; animation-delay: -6s, -3s; }
+@keyframes lq-morph {
+  0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  50% { border-radius: 63% 37% 41% 59% / 56% 62% 38% 44%; }
+  100% { border-radius: 36% 64% 52% 48% / 38% 51% 49% 62%; }
+}
+@keyframes lq-drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(8%, -6%) rotate(35deg) scale(1.08); }
+  100% { transform: translate(-6%, 7%) rotate(-20deg) scale(0.95); }
+}
+/* Slowly rotating golden halo ring */
+.lq-halo {
+  position: absolute;
+  left: 50%;
+  top: 205px;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from var(--lq-ang), transparent 0deg, rgba(212,243,228, 0.55) 40deg, transparent 110deg, transparent 200deg, rgba(31,191,132, 0.45) 250deg, transparent 320deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%, #000 100%);
+  mask: radial-gradient(closest-side, transparent 88%, #000 90%, #000 100%);
+  animation: lq-spin 9s linear infinite;
+}
+@keyframes lq-spin { to { --lq-ang: 360deg; } }
+
+.lq-scene { position: relative; height: 400px; perspective: 1100px; perspective-origin: 50% 45%; }
+.lq-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.lq-card {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: min(58vw, 210px);
+  height: 300px;
+  margin-left: calc(min(58vw, 210px) / -2);
+  border-radius: 28px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 -40px 60px -40px rgba(212,243,228, 0.35),
+    0 30px 50px -24px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.85s cubic-bezier(0.65, 0, 0.25, 1);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.lq-card:focus-visible { outline: 2px solid var(--an-gold-light); outline-offset: 3px; }
+/* Gloss: the curved reflection on top of liquid glass */
+.lq-card__gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(80% 40% at 100% 110%, rgba(95,224,172, 0.35), transparent 60%);
+  z-index: 2;
+}
+/* Rotating golden edge on the card in front */
+.lq-card__border {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--lq-ang), rgba(212,243,228, 0.15), #d4f3e4 18%, #1fbf84 30%, rgba(14,138,95, 0.15) 45%, rgba(212,243,228, 0.15) 60%, #5fe0ac 80%, rgba(212,243,228, 0.15));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  transition: opacity 0.8s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+.lq-card.is-front .lq-card__border { opacity: 1; animation: lq-spin 4s linear infinite; }
+.lq-card.is-front { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 -50px 70px -40px rgba(212,243,228, 0.5), 0 0 50px -10px rgba(95,224,172, 0.55), 0 30px 50px -24px rgba(0, 0, 0, 0.7); }
+/* Golden shine that sweeps across each card as it arrives in front */
+.lq-card__sheen {
+  position: absolute;
+  inset: -20% -80%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(212,243,228, 0) 44%, rgba(225,255,240, 0.75) 50%, rgba(212,243,228, 0) 56%, transparent 58%);
+  transform: translateX(-60%);
+  animation: lq-sheen 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.95s forwards;
+}
+@keyframes lq-sheen { to { transform: translateX(60%); } }
+.lq-card__img { position: absolute; inset: 34px 16px 30px; z-index: 1; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45)); transition: transform 0.85s cubic-bezier(0.65, 0, 0.25, 1); }
+.lq-card.is-front .lq-card__img { transform: scale(1.04); }
+.lq-card__num { position: absolute; left: 18px; top: 14px; z-index: 5; font-family: var(--an-font-display); font-size: 0.8rem; font-weight: 600; color: var(--an-gold-light); }
+
+.lq-caption { animation: lq-caption-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+@keyframes lq-caption-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.lq-arrow {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--an-ivory);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(95,224,172, 0.45);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.lq-arrow:hover, .lq-arrow:active { background: var(--an-gold); color: var(--an-navy-950); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lq-blob, .lq-halo, .lq-card.is-front .lq-card__border, .lq-card__sheen, .lq-caption { animation: none; }
+  .lq-ring, .lq-card, .lq-card__img { transition-duration: 0.01s; }
+}
+
+/* =========================================================
+   Departments & specialists
+   ========================================================= */
+.momentum-viewport { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.momentum-viewport.is-dragging { cursor: grabbing; }
+.momentum-viewport.is-dragging .dept-card { pointer-events: none; }
+.dept-edges { -webkit-mask: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); }
+
+/* One card (plus a peek) on phones, two on large phones / tablets, several on desktop */
+.dept-card-wrap { width: 82vw; max-width: 340px; }
+@media (min-width: 560px) { .dept-card-wrap { width: calc((100vw - 3rem) / 2); max-width: 360px; } }
+@media (min-width: 1024px) { .dept-card-wrap { width: 370px; max-width: none; } }
+
+.dept-card { box-shadow: 0 24px 50px -36px rgba(7,26,20, 0.55); transition: box-shadow 0.6s var(--an-ease), transform 0.6s var(--an-ease); }
+.dept-card:hover { box-shadow: 0 34px 60px -34px rgba(7,26,20, 0.6), 0 0 0 1px rgba(31,191,132, 0.45); transform: translateY(-4px); }
+.dept-card:has(:focus-visible) { box-shadow: 0 0 0 2px var(--an-gold), 0 30px 60px -34px rgba(7,26,20, 0.6); }
+
+/* Entrance: cards fade up one after another when the section first appears */
+#departments .dept-card-wrap { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.9s ease, transform 1.1s var(--an-ease); transition-delay: calc(var(--i, 0) * 90ms); }
+#departments.is-revealed .dept-card-wrap { opacity: 1; transform: none; }
+
+/* Department photograph: pointer parallax, slow cinematic zoom and a light sweep on hover */
+.dept-visual { --px: 0; --py: 0; isolation: isolate; }
+.dept-visual__img { transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -8px), 0) scale(1.02); transition: transform 1.4s var(--an-ease); }
+.dept-card:hover .dept-visual__img, .dept-hero .dept-visual:hover .dept-visual__img { transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -16px), 0) scale(1.08); }
+.dept-sweep { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 32%, rgba(236,255,246, 0.42) 47%, rgba(212,243,228, 0.2) 54%, transparent 66%); transform: translateX(-115%); }
+.dept-card:hover .dept-sweep, .dept-hero .dept-visual:hover .dept-sweep { transform: translateX(115%); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Department-specific light effects, drawn over the photograph (never altering it) */
+.dept-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+.dept-fx i { position: absolute; display: none; left: var(--fx-x); top: var(--fx-y); will-change: transform, opacity; }
+#departments:not(.is-active) .dept-fx i { animation-play-state: paused; }
+#departments .dept-dialog .dept-fx i { animation-play-state: running; }
+
+/* Orthodontics: a fine glint travelling along the braces */
+[data-fx="glint"] .dept-fx i:nth-child(1) { display: block; width: 48%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(232,255,244, 0.95), transparent); box-shadow: 0 0 12px 2px rgba(212,243,228, 0.5); animation: fx-glint 4.8s var(--an-ease) infinite; }
+@keyframes fx-glint { 0%, 100% { opacity: 0; transform: translate(-85%, -50%) scaleX(0.4); } 15% { opacity: 1; } 50% { opacity: 0.9; transform: translate(-15%, -50%) scaleX(1); } 65% { opacity: 0; transform: translate(-5%, -50%) scaleX(0.6); } }
+/* Twinkle used by Orthodontics and Prosthodontics */
+[data-fx="glint"] .dept-fx i:nth-child(2), [data-fx="sheen"] .dept-fx i:nth-child(2) { display: block; width: 20px; aspect-ratio: 1; background: radial-gradient(circle, #fff 0 12%, rgba(225,255,240, 0.7) 24%, transparent 62%); animation: fx-twinkle 4.8s ease-in-out 1.6s infinite; }
+@keyframes fx-twinkle { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); } }
+
+/* Pedodontics: soft light motes drifting upward */
+[data-fx="sparkle"] .dept-fx i { display: block; width: 9px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, rgba(212,243,228, 0.8) 42%, transparent 70%); animation: fx-float 5.4s ease-in-out infinite; }
+[data-fx="sparkle"] .dept-fx i:nth-child(1) { margin-left: -48px; }
+[data-fx="sparkle"] .dept-fx i:nth-child(2) { margin-left: 12px; margin-top: -24px; width: 7px; animation-delay: 1.8s; }
+[data-fx="sparkle"] .dept-fx i:nth-child(3) { margin-left: 46px; margin-top: 8px; animation-delay: 3.6s; }
+@keyframes fx-float { 0% { opacity: 0; transform: translate(-50%, 10px) scale(0.4); } 30% { opacity: 1; transform: translate(-50%, -10px) scale(1); } 70% { opacity: 0.7; } 100% { opacity: 0; transform: translate(-50%, -46px) scale(0.6); } }
+
+/* Endodontics: a restrained glow and ring around the root canal */
+[data-fx="pulse"] .dept-fx i:nth-child(1) { display: block; width: 96px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(160,240,205, 0.55), rgba(212,243,228, 0.15) 45%, transparent 70%); animation: fx-pulse 3.6s ease-in-out infinite; }
+[data-fx="pulse"] .dept-fx i:nth-child(2) { display: block; width: 58px; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(212,243,228, 0.85); animation: fx-ring 3.6s ease-out infinite; }
+@keyframes fx-pulse { 0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.75); } 50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); } }
+@keyframes fx-ring { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.3); } }
+
+/* Periodontology: a gentle breathing warmth along the gum line */
+[data-fx="breathe"] .dept-fx i:nth-child(1) { display: block; width: 54%; height: 24%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 205, 190, 0.5), rgba(212,243,228, 0.15) 60%, transparent); animation: fx-breathe 4.4s ease-in-out infinite; }
+@keyframes fx-breathe { 0%, 100% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.92); } 50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.04); } }
+
+/* Oral surgery: a slow, warm operating-light pool */
+[data-fx="spotlight"] .dept-fx i:nth-child(1) { display: block; width: 72%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(234,255,245, 0.45), rgba(226,255,241, 0.12) 55%, transparent); animation: fx-spot 6.5s ease-in-out infinite; }
+@keyframes fx-spot { 0%, 100% { opacity: 0.35; transform: translate(-56%, -52%) scale(0.9); } 50% { opacity: 0.85; transform: translate(-44%, -48%) scale(1.05); } }
+
+/* Oral medicine & radiology: a diagnostic scan line */
+[data-fx="scan"] .dept-fx i:nth-child(1) { display: block; left: 0; top: 0; width: 100%; height: 28%; background: linear-gradient(180deg, transparent, rgba(170, 210, 255, 0.1) 70%, rgba(225, 240, 255, 0.55) 97%, rgba(255, 255, 255, 0.9)); animation: fx-scan 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+[data-fx="scan"] .dept-fx i:nth-child(2) { display: block; left: 0; top: 0; width: 100%; height: 100%; opacity: 0.12; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 22px); }
+@keyframes fx-scan { 0% { opacity: 0; transform: translateY(-100%); } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; transform: translateY(360%); } }
+
+/* Prosthodontics: a sheen passing across the restoration */
+[data-fx="sheen"] .dept-fx i:nth-child(1) { display: block; left: 0; top: 0; width: 45%; height: 100%; background: linear-gradient(100deg, transparent 20%, rgba(240,255,248, 0.5) 50%, transparent 80%); animation: fx-sheen 5.6s var(--an-ease) infinite; }
+@keyframes fx-sheen { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(260%); } }
+
+/* Public health dentistry: calm ripples spreading outward */
+[data-fx="ripple"] .dept-fx i:nth-child(-n + 2) { display: block; width: 72px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(212,243,228, 0.85); animation: fx-ripple 4.2s ease-out infinite; }
+[data-fx="ripple"] .dept-fx i:nth-child(2) { animation-delay: 2.1s; }
+@keyframes fx-ripple { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); } }
+
+/* Department panel: side sheet on desktop, bottom sheet on phones */
+dialog.dept-dialog { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: transparent; color: var(--an-ink); }
+dialog.dept-dialog::backdrop { background: rgba(4,16,12, 0.55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); animation: dept-fade 0.4s ease; }
+.dept-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: var(--an-ivory);
+  box-shadow: 0 -30px 80px -20px rgba(4,16,12, 0.55);
+  animation: dept-up 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .dept-sheet { left: auto; top: 0; height: 100dvh; width: min(600px, 92vw); border-radius: 28px 0 0 28px; animation-name: dept-in; }
+}
+.dept-sheet__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.dept-view { animation: dept-view 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.dept-hero__img { animation: dept-reveal 1.1s cubic-bezier(0.77, 0, 0.18, 1) both; }
+@keyframes dept-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes dept-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes dept-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dept-view { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes dept-reveal { from { clip-path: inset(100% 0 0 0); transform: scale(1.06); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #departments .dept-card-wrap { opacity: 1; transform: none; transition: none; }
+  .dept-fx, .dept-sweep { display: none; }
+  .dept-visual__img, .dept-card:hover .dept-visual__img, .dept-hero .dept-visual:hover .dept-visual__img { transform: none; transition: none; }
+  .dept-sheet, .dept-view, .dept-hero__img, dialog.dept-dialog::backdrop { animation: none; }
+  .dept-card { transition: none; }
+}

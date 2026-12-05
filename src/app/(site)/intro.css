@@ -1,0 +1,245 @@
+/* =========================================================
+   "THE LIGHT OF AL NOOR" — brand intro
+   Timeline (seconds × --s): light 0.1 → monogram 0.5–1.9 → gold sweep 1.6 →
+   wordmark 2.0 → sub-line 2.5 → doctor 2.9 → exit ~4.0
+   ========================================================= */
+
+.an-intro { display: none; }
+html.an-intro-active body { overflow: hidden; }
+html.an-intro-active .an-intro { display: block; }
+/* Hold the page's own entrance animations until the intro opens. */
+html.an-intro-active .reveal-line > span,
+html.an-intro-active .fade-up,
+html.an-intro-active .text-metal { animation-play-state: paused; }
+
+.an-intro {
+  --s: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: var(--an-navy-900);
+  animation: an-i-clock calc(20s * var(--s)) linear both;
+}
+html.an-intro-short .an-intro { --s: 0.55; }
+@keyframes an-i-clock { from { opacity: 1; } to { opacity: 1; } }
+
+/* Two ivory panels: they part vertically on exit to reveal the page */
+.an-intro__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background:
+    radial-gradient(120% 90% at 50% 100%, #fcfdfd 0%, #eef2f0 60%, #dfe6e3 100%);
+  transition: transform 1.05s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.an-intro__panel--top { top: 0; background: radial-gradient(120% 90% at 50% 100%, #fcfdfd 0%, #eef2f0 60%, #dfe6e3 100%); }
+.an-intro__panel--bottom { bottom: 0; background: radial-gradient(120% 90% at 50% 0%, #fcfdfd 0%, #eef2f0 60%, #dfe6e3 100%); }
+
+.an-intro__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.55s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm light blooming behind the monogram ("Noor" = light) */
+.an-intro__light {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(120vw, 1100px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(212,243,228, 0.85), rgba(95,224,172, 0.28) 45%, transparent 72%);
+  opacity: 0;
+  animation: an-i-light calc(2.4s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s * var(--s)) forwards;
+}
+@keyframes an-i-light { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+/* Thin gold ring drawing around the monogram */
+.an-intro__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.an-intro__ring circle {
+  fill: none;
+  stroke: url(#an-ring-grad);
+  stroke-width: 0.6;
+  stroke-dasharray: 316;
+  stroke-dashoffset: 316;
+  animation: an-i-ring calc(1.8s * var(--s)) cubic-bezier(0.65, 0, 0.35, 1) calc(0.35s * var(--s)) forwards;
+}
+@keyframes an-i-ring { to { stroke-dashoffset: 0; } }
+
+.an-intro__emblem {
+  position: relative;
+  width: min(46vw, 250px);
+  aspect-ratio: 900 / 872;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.9);
+  animation: an-i-emblem calc(1.5s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(0.5s * var(--s)) forwards;
+}
+@keyframes an-i-emblem { to { opacity: 1; filter: blur(0); transform: scale(1); } }
+.an-intro__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* Gold light sweep, masked to the exact shape of the logo */
+.an-intro__sheen {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("/brand/jt-mark.svg") center / contain no-repeat;
+  mask: url("/brand/jt-mark.svg") center / contain no-repeat;
+  overflow: hidden;
+  pointer-events: none;
+}
+.an-intro__sheen::after {
+  content: "";
+  position: absolute;
+  inset: -10% -80%;
+  background: linear-gradient(105deg, transparent 40%, rgba(230,255,243, 0) 42%, rgba(225,255,240, 0.95) 50%, rgba(230,255,243, 0) 58%, transparent 60%);
+  transform: translateX(-70%);
+  animation: an-i-sweep calc(1.3s * var(--s)) cubic-bezier(0.45, 0, 0.2, 1) calc(1.6s * var(--s)) forwards;
+}
+@keyframes an-i-sweep { to { transform: translateX(70%); } }
+
+.an-intro__type { position: relative; margin-top: clamp(1.4rem, 4vh, 2.2rem); text-align: center; }
+.an-intro__word {
+  font-family: var(--an-font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 8vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  opacity: 0;
+  animation: an-i-word calc(1.3s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(2s * var(--s)) forwards;
+}
+@keyframes an-i-word { to { opacity: 1; letter-spacing: 0.06em; margin-right: -0.06em; } }
+.an-intro__word .al { color: var(--an-navy-900); }
+.an-intro__word .noor {
+  background: var(--an-metal);
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: an-metal-sweep calc(2s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(2.2s * var(--s)) both;
+}
+.an-intro__sub {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--an-navy-800);
+  opacity: 0;
+  animation: an-i-fade calc(0.9s * var(--s)) ease calc(2.5s * var(--s)) forwards;
+}
+.an-intro__rule {
+  width: clamp(1.8rem, 9vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--an-gold));
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: an-i-rule calc(0.9s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(2.5s * var(--s)) forwards;
+}
+.an-intro__rule--r { background: linear-gradient(90deg, var(--an-gold), transparent); transform-origin: left; }
+@keyframes an-i-rule { to { transform: scaleX(1); } }
+.an-intro__doctor {
+  margin-top: 1.4rem;
+  font-size: clamp(0.72rem, 2.6vw, 0.86rem);
+  color: var(--an-slate);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: an-i-doc calc(0.9s * var(--s)) cubic-bezier(0.22, 1, 0.36, 1) calc(2.9s * var(--s)) forwards;
+}
+.an-intro__doctor strong { color: var(--an-navy-900); font-weight: 700; }
+@keyframes an-i-fade { to { opacity: 1; } }
+@keyframes an-i-doc { to { opacity: 1; transform: none; } }
+
+.an-intro__particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Real loading progress */
+.an-intro__progress {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(4.5rem, 11vh, 6rem);
+  width: min(220px, 50vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: rgba(7,26,20, 0.1);
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+.an-intro__progress span {
+  position: absolute;
+  inset: 0;
+  background: var(--an-metal);
+  transform-origin: left;
+  transform: scaleX(0.04);
+  transition: transform 0.5s ease;
+}
+
+.an-intro__skip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.4rem, 4vh, 2.2rem);
+  display: flex;
+  justify-content: center;
+}
+.an-intro__btn {
+  min-height: 2.6rem;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--an-navy-800);
+  box-shadow: inset 0 0 0 1px rgba(7,26,20, 0.18);
+  background: rgba(255, 255, 255, 0.5);
+  transition: box-shadow 0.3s ease, color 0.3s ease;
+}
+.an-intro__btn:hover { color: var(--an-gold-deep); box-shadow: inset 0 0 0 1px var(--an-gold); }
+.an-intro__btn:focus-visible { outline: 2px solid var(--an-gold); outline-offset: 3px; }
+
+/* ---------- Exit: content lifts and fades, the panels part ---------- */
+.an-intro--exit .an-intro__stage { opacity: 0; transform: translateY(-14px) scale(1.04); }
+.an-intro--exit .an-intro__panel--top { transform: translateY(-101%); transition-delay: 0.25s; }
+.an-intro--exit .an-intro__panel--bottom { transform: translateY(101%); transition-delay: 0.25s; }
+.an-intro--exit .an-intro__progress,
+.an-intro--exit .an-intro__skip { opacity: 0; transition: opacity 0.3s ease; }
+
+/* ---------- Reduced motion: a calm still frame ---------- */
+html.an-intro-reduced .an-intro *,
+html.an-intro-reduced .an-intro { animation: none !important; }
+html.an-intro-reduced .an-intro__emblem,
+html.an-intro-reduced .an-intro__word,
+html.an-intro-reduced .an-intro__sub,
+html.an-intro-reduced .an-intro__doctor,
+html.an-intro-reduced .an-intro__light { opacity: 1; filter: none; transform: none; }
+html.an-intro-reduced .an-intro__light { transform: translate(-50%, -50%); }
+html.an-intro-reduced .an-intro__word { letter-spacing: 0.06em; margin-right: -0.06em; }
+html.an-intro-reduced .an-intro__rule { transform: none; }
+html.an-intro-reduced .an-intro__ring circle { stroke-dashoffset: 0; }
+html.an-intro-reduced .an-intro__panel,
+html.an-intro-reduced .an-intro__stage { transition: opacity 0.35s ease; }
+html.an-intro-reduced .an-intro--exit .an-intro__panel { transform: none; opacity: 0; }
